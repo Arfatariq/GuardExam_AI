@@ -1,0 +1,63 @@
+# SmartGuard AI — Flask Backend
+## 100% Free | No API Keys | Rule-Based AI
+
+---
+
+## Project Structure
+
+```
+smartguard_flask/
+├── app.py                  ← Flask server (all endpoints)
+├── ai_engine.py            ← ExamGuard AI logic (risk scoring, chat, assessments)
+├── data.py                 ← Student/incident seed data
+├── requirements.txt        ← Python dependencies
+├── examguard_service.dart  ← Flutter service (copy to your Flutter project)
+└── README.md
+```
+
+---
+
+## Step 1 — Run the Flask Server
+
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+Server runs at: http://localhost:5000
+
+---
+
+## Step 2 — Add to Flutter Project
+
+### 2a. pubspec.yaml
+```yaml
+dependencies:
+  http: ^1.2.0
+```
+
+### 2b. Copy service file
+Copy examguard_service.dart → lib/services/examguard_service.dart
+
+### 2c. Set base URL in examguard_service.dart
+- Android Emulator: http://10.0.2.2:5000
+- Real device (same WiFi): http://192.168.x.x:5000
+
+---
+
+## Risk Score Formula
+
+| Factor | Points |
+|--------|--------|
+| Challan not submitted | +40 |
+| Past cheating attempt | +30 |
+| Copied from peer | +25 |
+| Paper cancelled previously | +20 |
+| Very low attendance (<50%) | +20 |
+| Past misbehavior | +15 |
+| Low attendance (<70%) | +15 |
+| Multiple incidents bonus | +10 |
+| Phone/device found | +10 |
+| HIGH = score >= 65 | |
+| MEDIUM = score 40-64 | |
+| LOW = score < 40 | |
