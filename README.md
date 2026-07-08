@@ -24,9 +24,6 @@ Dart
 Firebase Authentication
 Cloud Firestore
 GetX State Management
-Screenshots
-
-Add screenshots of your application here.
 
 Installation
 Clone the repository.
